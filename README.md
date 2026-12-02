@@ -9,7 +9,7 @@
 
 ---
 
-## 🎯 Project Motivation & Engineering Problem
+## Project Motivation & Engineering Problem
 
 A common pitfall in Quantum Machine Learning (QML) literature is benchmarking an inherently non-linear parameterized quantum circuit against an untuned linear classical baseline (e.g., vanilla Logistic Regression) on non-linear data, and mistaking basic non-linear curve-fitting for *"quantum advantage."*
 
@@ -19,7 +19,7 @@ This project implements a **rigorous, reproducible ML evaluation pipeline** to a
 
 ---
 
-## 🏗️ End-to-End ML Pipeline Architecture
+## End-to-End ML Pipeline Architecture
 
 ```mermaid
 flowchart LR
@@ -41,7 +41,7 @@ flowchart LR
 
 ---
 
-## 📊 Experimental Results & Visual Evidence
+## Experimental Results & Visual Evidence
 
 ### Phase 1: The "Lucky Seed" Trap (Linear Baseline vs. 2-Qubit VQC)
 On a single random split (`seed=42`), the 2-qubit VQC (3 parameters, $R_Y$ angle encoding + CNOT entanglement) edged out linear Logistic Regression (**92.0%** vs. **90.0%**). However, evaluating across **5 independent seeds** exposed that single-seed performance was a statistical artifact—linear Logistic Regression proved more stable (**85.6% ± 2.6%** vs. **81.6% ± 2.6%**) while training **~370× faster**.
@@ -92,7 +92,7 @@ To test whether quantum circuits can match the **96.4% 5-seed bar** set by Tuned
 
 ---
 
-## 💡 Key Engineering & Scientific Findings
+## Key Engineering & Scientific Findings
 
 1. **Expressivity Depth Beats Qubit Width:** A 2-qubit **Data Re-Uploading VQC (`reps=3`, 9 parameters)** matched Tuned RBF SVM at **98.0%** on Seed 42 (**94.4% ± 3.0%** 5-seed mean). Meanwhile, scaling to a 4-qubit Strongly Entangling circuit (**24 parameters**) dropped accuracy to **86.4%** and inflated training time to **122.8 seconds** due to over-parameterization.
 2. **Sharp Spectral Expressivity Threshold:** `DRU-VQC (reps=2)` with 6 parameters plateaued at **80.8%**, whereas adding a third re-uploading block (`reps=3`, 9 parameters) unlocked sufficient Fourier harmonics to curve cleanly along both interleaved crescents.
@@ -127,7 +127,7 @@ python scripts/run_phase3_expressivity.py
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 ├── src/
@@ -149,7 +149,7 @@ python scripts/run_phase3_expressivity.py
 
 ---
 
-## 👤 Author & Acknowledgements
+## Author & Acknowledgements
 
 **Bhoopendra Singh Bhadauria**  
 Department of Computer Science & Engineering, Central University of Haryana  

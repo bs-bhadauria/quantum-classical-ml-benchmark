@@ -1,0 +1,226 @@
+{
+  "experiment": "circuit_expressivity_benchmark",
+  "description": "Benchmark of enhanced quantum circuits (DRU-VQC reps=2/3, SEL-VQC 4q, ZZ-VQC) against James' bar (Tuned RBF SVM, 96.4% 5-seed avg) on make_moons. Single-seed uses live evaluation for DRU and ZZ circuits; SEL-VQC 36p result is a documented prior measurement (seed=42, 791.9s). Multi-seed uses lighter variants for tractable runtime.",
+  "james_bar_reference": {
+    "model": "Tuned RBF SVM (5-fold GridSearch)",
+    "single_seed_42_accuracy": 0.98,
+    "multi_seed_mean_accuracy": 0.964,
+    "multi_seed_std_accuracy": 0.026
+  },
+  "original_vqc_reference": {
+    "single_seed_42_accuracy": 0.92,
+    "multi_seed_mean_accuracy": 0.816
+  },
+  "dataset": {
+    "generator": "make_moons",
+    "n_samples": 200,
+    "noise": 0.15,
+    "test_size": 0.25,
+    "train_samples": 150,
+    "test_samples": 50,
+    "preprocessing": "StandardScaler fitted strictly on training data"
+  },
+  "single_seed_42": {
+    "original_vqc_2q_3p": {
+      "accuracy": 0.92,
+      "precision": 0.92,
+      "recall": 0.92,
+      "f1_score": 0.92,
+      "training_time_seconds": 1.8097278110003572,
+      "inference_time_seconds": 0.01071849200025099,
+      "optimizer_nit": 11,
+      "optimizer_success": true,
+      "final_loss": 0.37967154159963523,
+      "n_params": 3
+    },
+    "dru_vqc_reps2_6p": {
+      "accuracy": 0.76,
+      "precision": 0.7407407407407407,
+      "recall": 0.8,
+      "f1_score": 0.7692307692307693,
+      "training_time_seconds": 5.686337645000094,
+      "inference_time_seconds": 0.016776798999671882,
+      "optimizer_nit": 14,
+      "optimizer_success": true,
+      "final_loss": 0.37601960820508523,
+      "n_params": 6
+    },
+    "dru_vqc_reps3_9p": {
+      "accuracy": 0.98,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1_score": 0.9795918367346939,
+      "training_time_seconds": 43.592747981999764,
+      "inference_time_seconds": 0.02255477799963046,
+      "optimizer_nit": 44,
+      "optimizer_success": true,
+      "final_loss": 0.18243067027252002,
+      "n_params": 9
+    },
+    "zz_vqc_fm2_ans3_8p": {
+      "accuracy": 0.56,
+      "precision": 0.5789473684210527,
+      "recall": 0.44,
+      "f1_score": 0.5,
+      "training_time_seconds": 14.962942505000228,
+      "inference_time_seconds": 0.026226847000089037,
+      "optimizer_nit": 14,
+      "optimizer_success": true,
+      "final_loss": 0.6928521464240971,
+      "n_params": 8
+    },
+    "sel_vqc_4q_3layers_36p": {
+      "source": "prior_measurement_seed42_measured_2026-11-10",
+      "accuracy": 0.94,
+      "precision": 0.94,
+      "recall": 0.94,
+      "f1_score": 0.94,
+      "training_time_seconds": 791.91,
+      "inference_time_seconds": null,
+      "n_params": 36,
+      "note": "Single-seed measurement from initial benchmark run (seed=42). Excluded from live re-run due to ~13 min/seed training time on CPU. Multi-seed evaluation used lighter n_layers=2 (24 params) variant."
+    }
+  },
+  "multi_seed_evaluation": {
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "note": "SEL-VQC uses n_layers=2 (24 params, maxiter=60) for multi-seed. DRU reps=2 uses maxiter=80; reps=3 uses maxiter=100; ZZ uses maxiter=80. These are intentionally lighter than single-seed configs to keep 5\u00d75=25 total fits tractable on CPU statevector simulation.",
+    "models": {
+      "original_vqc_2q_3p": {
+        "accuracy": {
+          "mean": 0.816,
+          "std": 0.026076809620810562,
+          "min": 0.78,
+          "max": 0.84
+        },
+        "f1_score": {
+          "mean": 0.8148922850265872,
+          "std": 0.033297299717259046,
+          "min": 0.7755102040816326,
+          "max": 0.8461538461538461
+        },
+        "training_time_seconds": {
+          "mean": 1.9438043876001756,
+          "std": 0.5053409009289122,
+          "min": 1.407455427000059,
+          "max": 2.7227120500001547
+        },
+        "inference_time_seconds": {
+          "mean": 0.010392739000053552,
+          "std": 0.0005778692440381725,
+          "min": 0.009792420999929163,
+          "max": 0.011280593000265071
+        }
+      },
+      "dru_vqc_reps2_6p": {
+        "accuracy": {
+          "mean": 0.808,
+          "std": 0.022803508501982726,
+          "min": 0.78,
+          "max": 0.84
+        },
+        "f1_score": {
+          "mean": 0.8127246326494446,
+          "std": 0.0369277056430217,
+          "min": 0.7727272727272727,
+          "max": 0.8518518518518519
+        },
+        "training_time_seconds": {
+          "mean": 9.615373572599946,
+          "std": 1.7898459998049032,
+          "min": 7.599249727999904,
+          "max": 11.29353800699937
+        },
+        "inference_time_seconds": {
+          "mean": 0.0164403200000379,
+          "std": 0.0005797853915983874,
+          "min": 0.015900201000022207,
+          "max": 0.017335333000119135
+        }
+      },
+      "dru_vqc_reps3_9p": {
+        "accuracy": {
+          "mean": 0.944,
+          "std": 0.029664793948382638,
+          "min": 0.9,
+          "max": 0.98
+        },
+        "f1_score": {
+          "mean": 0.9441996514382549,
+          "std": 0.02801212819338271,
+          "min": 0.9056603773584906,
+          "max": 0.9803921568627451
+        },
+        "training_time_seconds": {
+          "mean": 18.21047217239975,
+          "std": 3.512028528578173,
+          "min": 14.788956938999945,
+          "max": 23.914058052999735
+        },
+        "inference_time_seconds": {
+          "mean": 0.02223277320017587,
+          "std": 0.0003709549873436919,
+          "min": 0.021603461999802676,
+          "max": 0.02253899100014678
+        }
+      },
+      "sel_vqc_4q_2layers_24p": {
+        "accuracy": {
+          "mean": 0.864,
+          "std": 0.026076809620810618,
+          "min": 0.82,
+          "max": 0.88
+        },
+        "f1_score": {
+          "mean": 0.861395173453997,
+          "std": 0.03547758918647741,
+          "min": 0.8,
+          "max": 0.8846153846153846
+        },
+        "training_time_seconds": {
+          "mean": 122.82135312320005,
+          "std": 7.284458212638331,
+          "min": 115.42141497400007,
+          "max": 133.0063279330002
+        },
+        "inference_time_seconds": {
+          "mean": 0.041885712200200945,
+          "std": 0.002180776010104402,
+          "min": 0.03948269000011351,
+          "max": 0.04519463400083623
+        }
+      },
+      "zz_vqc_fm2_ans3_8p": {
+        "accuracy": {
+          "mean": 0.504,
+          "std": 0.06542170893518452,
+          "min": 0.4,
+          "max": 0.56
+        },
+        "f1_score": {
+          "mean": 0.5209790209790209,
+          "std": 0.06973262965502171,
+          "min": 0.4230769230769231,
+          "max": 0.5925925925925926
+        },
+        "training_time_seconds": {
+          "mean": 11.40970855939995,
+          "std": 2.5239204047766735,
+          "min": 7.531059740999808,
+          "max": 14.412086823000209
+        },
+        "inference_time_seconds": {
+          "mean": 0.026993250200030162,
+          "std": 0.0013526544446928281,
+          "min": 0.025350392999826,
+          "max": 0.028980043000046862
+        }
+      }
+    }
+  }
+}

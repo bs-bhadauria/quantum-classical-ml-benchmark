@@ -1,0 +1,275 @@
+{
+  "experiment": "tuned_and_nonlinear_classical_baselines_vs_vqc",
+  "description": "Systematic benchmark of tuned classical models (Polynomial LR, Tuned Poly LR, Default RBF SVM, Tuned RBF SVM) against linear baseline and 2-qubit VQC under identical dataset splits.",
+  "dataset": {
+    "generator": "make_moons",
+    "n_samples": 200,
+    "noise": 0.15,
+    "test_size": 0.25,
+    "train_samples": 150,
+    "test_samples": 50,
+    "preprocessing": "StandardScaler fitted strictly on training data"
+  },
+  "single_run_seed_42": {
+    "linear_logistic_regression": {
+      "accuracy": 0.9,
+      "precision": 0.9166666666666666,
+      "recall": 0.88,
+      "f1_score": 0.8979591836734694,
+      "training_time_seconds": 0.02670725000098173,
+      "inference_time_seconds": 0.00035497899989422876
+    },
+    "polynomial_degree_2_logistic_regression": {
+      "accuracy": 0.92,
+      "precision": 0.92,
+      "recall": 0.92,
+      "f1_score": 0.92,
+      "training_time_seconds": 0.05278937900038727,
+      "inference_time_seconds": 0.0008236270004999824
+    },
+    "polynomial_degree_3_logistic_regression": {
+      "accuracy": 0.98,
+      "precision": 0.9615384615384616,
+      "recall": 1.0,
+      "f1_score": 0.9803921568627451,
+      "training_time_seconds": 0.07062740400033363,
+      "inference_time_seconds": 0.000625541999397683
+    },
+    "tuned_polynomial_degree_3": {
+      "accuracy": 0.96,
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1_score": 0.96,
+      "training_time_seconds": 2.312978216999909,
+      "inference_time_seconds": 0.0006644620007136837,
+      "best_params": {
+        "clf__C": 10.0
+      },
+      "best_cv_score": 0.9733333333333334
+    },
+    "rbf_svm_default": {
+      "accuracy": 0.98,
+      "precision": 0.9615384615384616,
+      "recall": 1.0,
+      "f1_score": 0.9803921568627451,
+      "training_time_seconds": 0.005734296000809991,
+      "inference_time_seconds": 0.000311522999254521
+    },
+    "tuned_rbf_svm": {
+      "accuracy": 0.98,
+      "precision": 0.9615384615384616,
+      "recall": 1.0,
+      "f1_score": 0.9803921568627451,
+      "training_time_seconds": 0.35382271300113644,
+      "inference_time_seconds": 0.00038172200038388837,
+      "best_params": {
+        "C": 5.0,
+        "gamma": "scale"
+      },
+      "best_cv_score": 0.9866666666666667
+    },
+    "vqc_quantum_classifier": {
+      "accuracy": 0.92,
+      "precision": 0.92,
+      "recall": 0.92,
+      "f1_score": 0.92,
+      "training_time_seconds": 2.8036005179983476,
+      "inference_time_seconds": 0.024257348000901402,
+      "optimizer_nit": 11,
+      "final_loss": 0.37967154159963523
+    }
+  },
+  "multi_seed_evaluation": {
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "models": {
+      "linear_logistic_regression": {
+        "accuracy": {
+          "mean": 0.856,
+          "std": 0.026076809620810618,
+          "min": 0.82,
+          "max": 0.88
+        },
+        "f1_score": {
+          "mean": 0.854395173453997,
+          "std": 0.0355749191134626,
+          "min": 0.8,
+          "max": 0.8846153846153846
+        },
+        "training_time_seconds": {
+          "mean": 0.03460626119958761,
+          "std": 0.013964253553430568,
+          "min": 0.022349308999764617,
+          "max": 0.052305794999483624
+        },
+        "inference_time_seconds": {
+          "mean": 0.00030653819994768127,
+          "std": 6.772075041081532e-05,
+          "min": 0.00022126600015326403,
+          "max": 0.00039433999882021453
+        }
+      },
+      "polynomial_degree_2_logistic_regression": {
+        "accuracy": {
+          "mean": 0.848,
+          "std": 0.0268328157299975,
+          "min": 0.82,
+          "max": 0.88
+        },
+        "f1_score": {
+          "mean": 0.8467269984917044,
+          "std": 0.03416953777593943,
+          "min": 0.8,
+          "max": 0.8846153846153846
+        },
+        "training_time_seconds": {
+          "mean": 0.05796118539910822,
+          "std": 0.013443466819541172,
+          "min": 0.040937234998636995,
+          "max": 0.07726147299945296
+        },
+        "inference_time_seconds": {
+          "mean": 0.0006294623995927396,
+          "std": 0.00016552833812066327,
+          "min": 0.00039922100040712394,
+          "max": 0.0008645179987070151
+        }
+      },
+      "polynomial_degree_3_logistic_regression": {
+        "accuracy": {
+          "mean": 0.928,
+          "std": 0.022803508501982726,
+          "min": 0.9,
+          "max": 0.96
+        },
+        "f1_score": {
+          "mean": 0.9267636490493634,
+          "std": 0.02603181316638985,
+          "min": 0.8888888888888888,
+          "max": 0.96
+        },
+        "training_time_seconds": {
+          "mean": 0.07428838239975448,
+          "std": 0.01753675485516514,
+          "min": 0.048669549001715495,
+          "max": 0.09257466399867553
+        },
+        "inference_time_seconds": {
+          "mean": 0.0005388788005802781,
+          "std": 7.287951028991054e-05,
+          "min": 0.00047703500058560167,
+          "max": 0.0006526050001411932
+        }
+      },
+      "tuned_polynomial_degree_3": {
+        "accuracy": {
+          "mean": 0.964,
+          "std": 0.026076809620810572,
+          "min": 0.92,
+          "max": 0.98
+        },
+        "f1_score": {
+          "mean": 0.9641972173484779,
+          "std": 0.024806896292593777,
+          "min": 0.9230769230769231,
+          "max": 0.9803921568627451
+        },
+        "training_time_seconds": {
+          "mean": 1.8484792242001276,
+          "std": 0.1348178896269945,
+          "min": 1.6325927800007776,
+          "max": 1.9913628970007267
+        },
+        "inference_time_seconds": {
+          "mean": 0.0006538753998029279,
+          "std": 0.0001692317983005421,
+          "min": 0.0004417769996507559,
+          "max": 0.0009011399997689296
+        }
+      },
+      "rbf_svm_default": {
+        "accuracy": {
+          "mean": 0.9359999999999999,
+          "std": 0.01673320053068147,
+          "min": 0.92,
+          "max": 0.96
+        },
+        "f1_score": {
+          "mean": 0.935214476426022,
+          "std": 0.01803761261736417,
+          "min": 0.9130434782608695,
+          "max": 0.96
+        },
+        "training_time_seconds": {
+          "mean": 0.00541875520029862,
+          "std": 0.0029846960218784593,
+          "min": 0.0012216480008646613,
+          "max": 0.009656958000050508
+        },
+        "inference_time_seconds": {
+          "mean": 0.0003049203998671146,
+          "std": 7.170123395610415e-05,
+          "min": 0.00023252000028151087,
+          "max": 0.0003883139997924445
+        }
+      },
+      "tuned_rbf_svm": {
+        "accuracy": {
+          "mean": 0.964,
+          "std": 0.026076809620810572,
+          "min": 0.92,
+          "max": 0.98
+        },
+        "f1_score": {
+          "mean": 0.9646781789638933,
+          "std": 0.024534536276432907,
+          "min": 0.9230769230769231,
+          "max": 0.9795918367346939
+        },
+        "training_time_seconds": {
+          "mean": 0.24259596439987946,
+          "std": 0.027902492320399288,
+          "min": 0.20205267500023183,
+          "max": 0.2746932359987113
+        },
+        "inference_time_seconds": {
+          "mean": 0.00025221120013156905,
+          "std": 1.391499481440211e-05,
+          "min": 0.00023622899971087463,
+          "max": 0.0002644989999680547
+        }
+      },
+      "vqc_quantum_classifier": {
+        "accuracy": {
+          "mean": 0.816,
+          "std": 0.026076809620810562,
+          "min": 0.78,
+          "max": 0.84
+        },
+        "f1_score": {
+          "mean": 0.8148922850265872,
+          "std": 0.033297299717259046,
+          "min": 0.7755102040816326,
+          "max": 0.8461538461538461
+        },
+        "training_time_seconds": {
+          "mean": 3.192108870599623,
+          "std": 0.8605541508271324,
+          "min": 2.2908278869999776,
+          "max": 4.559811508999701
+        },
+        "inference_time_seconds": {
+          "mean": 0.013623587999973097,
+          "std": 0.0012439142600421853,
+          "min": 0.011653726000076858,
+          "max": 0.014654927999799838
+        }
+      }
+    }
+  }
+}
